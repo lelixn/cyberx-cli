@@ -3,9 +3,9 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 from rich.text import Text
-from cyberx_cli.commands.url import register as register_url
 
 from cyberx_cli import __version__
+from cyberx_cli.commands.url import register as register_url
 
 app = typer.Typer(
     name="cyberx",

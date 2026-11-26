@@ -1,3 +1,8 @@
+![CyberX CI](https://github.com/lelixn/cyberx-cli/actions/workflows/ci.yml/badge.svg)
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 
 # CyberX CLI
 

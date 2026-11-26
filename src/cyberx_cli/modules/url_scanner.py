@@ -4,7 +4,6 @@ import re
 from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
-
 SHORTENER_DOMAINS = {
     "bit.ly",
     "tinyurl.com",
