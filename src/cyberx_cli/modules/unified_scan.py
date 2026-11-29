@@ -1,11 +1,18 @@
 import ipaddress
-from dataclasses import asdict
+from dataclasses import asdict, is_dataclass
 from datetime import UTC, datetime
 from urllib.parse import urlparse
 
 from cyberx_cli.modules.dns_lookup import lookup_dns
 from cyberx_cli.modules.ip_intelligence import classify_ip
 from cyberx_cli.modules.url_scanner import scan_url
+
+
+def serialize_ip_result(result) -> dict:
+    if is_dataclass(result) and not isinstance(result, type):
+        return asdict(result)
+
+    return vars(result)
 
 
 def normalize_target(target: str) -> str:
@@ -61,7 +68,7 @@ def run_unified_scan(target: str) -> dict:
     try:
         direct_ip = ipaddress.ip_address(hostname)
 
-        ip_results.append(asdict(classify_ip(str(direct_ip))))
+        ip_results.append(serialize_ip_result(classify_ip(str(direct_ip))))
 
     except ValueError:
         # Otherwise, perform DNS analysis.
@@ -77,7 +84,7 @@ def run_unified_scan(target: str) -> dict:
 
         for address in addresses:
             try:
-                ip_results.append(asdict(classify_ip(address)))
+                ip_results.append(serialize_ip_result(classify_ip(address)))
             except ValueError:
                 continue
 

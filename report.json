@@ -1,0 +1,98 @@
+{
+  "tool": "CyberX CLI",
+  "scan_type": "Unified Scan",
+  "target": "https://example.com",
+  "hostname": "example.com",
+  "timestamp": "2026-11-29T18:11:27.949130+00:00",
+  "modules": {
+    "url_analysis": {
+      "original_url": "https://example.com",
+      "hostname": "example.com",
+      "scheme": "https",
+      "score": 0,
+      "risk_level": "LOW",
+      "findings": [
+        "No suspicious patterns were detected by local checks."
+      ],
+      "errors": []
+    },
+    "dns_analysis": {
+      "domain": "example.com",
+      "records": {
+        "A": [
+          "172.66.147.243",
+          "104.20.23.154"
+        ],
+        "AAAA": [
+          "2606:4700:9a95:72db:f2a6:bbb:ef6b:ff98"
+        ],
+        "MX": [
+          "0 ."
+        ],
+        "NS": [
+          "elliott.ns.cloudflare.com.",
+          "hera.ns.cloudflare.com."
+        ],
+        "TXT": [
+          "\"v=spf1 -all\"",
+          "\"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9\""
+        ],
+        "CNAME": [],
+        "SOA": [
+          "elliott.ns.cloudflare.com. dns.cloudflare.com. 2421050422 10000 2400 604800 1800"
+        ],
+        "SRV": []
+      }
+    },
+    "ip_analysis": [
+      {
+        "address": "172.66.147.243",
+        "version": 4,
+        "classification": "PUBLIC",
+        "is_global": true,
+        "is_private": false,
+        "is_loopback": false,
+        "is_link_local": false,
+        "is_multicast": false,
+        "is_reserved": false,
+        "is_unspecified": false,
+        "reverse_dns": null,
+        "findings": [
+          "Address is classified as globally reachable."
+        ]
+      },
+      {
+        "address": "104.20.23.154",
+        "version": 4,
+        "classification": "PUBLIC",
+        "is_global": true,
+        "is_private": false,
+        "is_loopback": false,
+        "is_link_local": false,
+        "is_multicast": false,
+        "is_reserved": false,
+        "is_unspecified": false,
+        "reverse_dns": null,
+        "findings": [
+          "Address is classified as globally reachable."
+        ]
+      },
+      {
+        "address": "2606:4700:9a95:72db:f2a6:bbb:ef6b:ff98",
+        "version": 6,
+        "classification": "PUBLIC",
+        "is_global": true,
+        "is_private": false,
+        "is_loopback": false,
+        "is_link_local": false,
+        "is_multicast": false,
+        "is_reserved": false,
+        "is_unspecified": false,
+        "reverse_dns": null,
+        "findings": [
+          "Address is classified as globally reachable."
+        ]
+      }
+    ]
+  }
+}
