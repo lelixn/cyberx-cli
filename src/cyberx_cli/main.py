@@ -6,6 +6,7 @@ from rich.text import Text
 from cyberx_cli import __version__
 from cyberx_cli.commands.hash import register as register_hash
 from cyberx_cli.commands.ip import register as register_ip
+from cyberx_cli.commands.password import register as register_password
 from cyberx_cli.commands.url import register as register_url
 
 app = typer.Typer(
@@ -18,6 +19,7 @@ app = typer.Typer(
 register_url(app)
 register_ip(app)
 register_hash(app)
+register_password(app)
 
 console = Console()
 
