@@ -1,4 +1,3 @@
-
 import json
 
 import typer
@@ -15,14 +14,9 @@ def register(app: typer.Typer) -> None:
 
     @app.command("url")
     def url_scan(
-        target: str = typer.Argument(
-            ...,
-            help="URL to analyze."
-        ),
+        target: str = typer.Argument(..., help="URL to analyze."),
         json_output: bool = typer.Option(
-            False,
-            "--json",
-            help="Output results as JSON."
+            False, "--json", help="Output results as JSON."
         ),
     ):
         """Analyze a URL for suspicious patterns."""
@@ -31,21 +25,21 @@ def register(app: typer.Typer) -> None:
             result = scan_url(target)
 
         except ValueError as exc:
-            console.print(
-                f"[bold red]Error:[/bold red] {exc}"
-            )
+            console.print(f"[bold red]Error:[/bold red] {exc}")
             raise typer.Exit(code=2)
 
         if json_output:
             console.print_json(
-                json.dumps({
-                    "url": result.original_url,
-                    "hostname": result.hostname,
-                    "scheme": result.scheme,
-                    "risk_score": result.score,
-                    "risk_level": result.risk_level,
-                    "findings": result.findings,
-                })
+                json.dumps(
+                    {
+                        "url": result.original_url,
+                        "hostname": result.hostname,
+                        "scheme": result.scheme,
+                        "risk_score": result.score,
+                        "risk_level": result.risk_level,
+                        "findings": result.findings,
+                    }
+                )
             )
             return
 
@@ -77,9 +71,7 @@ def register(app: typer.Typer) -> None:
         console.print()
         console.print(table)
 
-        findings = "\n".join(
-            f"• {finding}" for finding in result.findings
-        )
+        findings = "\n".join(f"• {finding}" for finding in result.findings)
 
         console.print(
             Panel(

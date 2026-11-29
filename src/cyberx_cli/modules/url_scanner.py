@@ -1,4 +1,3 @@
-
 import ipaddress
 import re
 from dataclasses import dataclass, field
@@ -30,6 +29,7 @@ SUSPICIOUS_KEYWORDS = {
 
 URL_PATTERN = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*://")
 
+
 @dataclass
 class ScanResult:
     original_url: str
@@ -57,9 +57,7 @@ def scan_url(url: str) -> ScanResult:
         raise ValueError("URL is empty or contains control characters.")
 
     if not URL_PATTERN.match(raw_url):
-        raise ValueError(
-            "Provide a complete URL including http:// or https://"
-        )
+        raise ValueError("Provide a complete URL including http:// or https://")
 
     try:
         parsed = urlsplit(raw_url)
@@ -128,22 +126,20 @@ def scan_url(url: str) -> ScanResult:
     searchable = f"{hostname_ascii} {parsed.path} {parsed.query}".lower()
 
     matched = sorted(
-        word for word in SUSPICIOUS_KEYWORDS
+        word
+        for word in SUSPICIOUS_KEYWORDS
         if re.search(rf"(?<![a-z0-9]){re.escape(word)}(?![a-z0-9])", searchable)
     )
 
     if matched:
         flag(
             min(20, len(matched) * 5),
-            "Contains potentially sensitive keywords: "
-            + ", ".join(matched),
+            "Contains potentially sensitive keywords: " + ", ".join(matched),
         )
 
     result.score = min(result.score, 100)
 
     if not result.findings:
-        result.findings.append(
-            "No suspicious patterns were detected by local checks."
-        )
+        result.findings.append("No suspicious patterns were detected by local checks.")
 
     return result

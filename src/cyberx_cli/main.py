@@ -1,10 +1,10 @@
-
 import typer
 from rich.console import Console
 from rich.panel import Panel
 from rich.text import Text
 
 from cyberx_cli import __version__
+from cyberx_cli.commands.ip import register as register_ip
 from cyberx_cli.commands.url import register as register_url
 
 app = typer.Typer(
@@ -15,6 +15,7 @@ app = typer.Typer(
     rich_markup_mode="rich",
 )
 register_url(app)
+register_ip(app)
 
 console = Console()
 

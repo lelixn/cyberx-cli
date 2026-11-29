@@ -1,4 +1,3 @@
-
 import pytest
 
 from cyberx_cli.modules.url_scanner import scan_url
