@@ -10,6 +10,7 @@ from cyberx_cli.commands.hash import register as register_hash
 from cyberx_cli.commands.ip import register as register_ip
 from cyberx_cli.commands.password import register as register_password
 from cyberx_cli.commands.port import register as register_port
+from cyberx_cli.commands.scan import register as register_scan
 from cyberx_cli.commands.url import register as register_url
 
 app = typer.Typer(
@@ -26,6 +27,7 @@ register_password(app)
 register_dns(app)
 register_file(app)
 register_port(app)
+register_scan(app)
 
 console = Console()
 
