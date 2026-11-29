@@ -1,1 +1,1 @@
-﻿CyberX CLI test file
+﻿CyberX File Inspector test
