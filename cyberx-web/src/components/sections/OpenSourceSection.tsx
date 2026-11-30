@@ -7,7 +7,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GitFork, Star, Code2, Heart } from "lucide-react";
 import { GITHUB_URL } from "@/lib/journey";
 
+// PLACEHOLDER: Replace with the actual Product Hunt post URL and numeric post ID when available.
+// 1. Go to https://www.producthunt.com and submit your product.
+// 2. After submission, copy the post slug and numeric post ID from the URL.
+// 3. Update the two constants below — no other code changes needed.
+const PH_POST_URL = "https://www.producthunt.com/posts/cyberx-cli";
+const PH_POST_ID = "YOUR_POST_ID"; // e.g. "987654"
+
 gsap.registerPlugin(ScrollTrigger);
+
+// Product Hunt badge href is constructed at runtime (client component) so no prerender issues.
+const PH_BADGE_HREF = `${PH_POST_URL}?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-featured`;
+const PH_BADGE_SRC = `https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=${PH_POST_ID}&theme=dark`;
 
 export default function OpenSourceSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -126,6 +137,49 @@ export default function OpenSourceSection() {
                 {label}
               </div>
             ))}
+          </div>
+
+          {/* ── Product Hunt badge ── */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "40px",
+            }}
+          >
+            <a
+              href={PH_BADGE_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Find CyberX CLI on Product Hunt"
+              style={{
+                display: "inline-block",
+                borderRadius: "8px",
+                overflow: "hidden",
+                /* Subtle lime outline so the badge sits inside the CyberX palette */
+                outline: "1px solid rgba(198, 255, 69, 0.18)",
+                transition: "outline-color 0.2s ease",
+              }}
+              onMouseEnter={(e) =>
+                ((e.currentTarget as HTMLAnchorElement).style.outlineColor =
+                  "rgba(198, 255, 69, 0.55)")
+              }
+              onMouseLeave={(e) =>
+                ((e.currentTarget as HTMLAnchorElement).style.outlineColor =
+                  "rgba(198, 255, 69, 0.18)")
+              }
+            >
+              {/* Official Product Hunt embed badge — dark theme */}
+              {/* Replace PH_POST_URL and PH_POST_ID constants (top of file) once the product is live */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={PH_BADGE_SRC}
+                alt="CyberX CLI - Open source cybersecurity toolkit | Product Hunt"
+                width={250}
+                height={54}
+                style={{ display: "block" }}
+              />
+            </a>
           </div>
         </div>
       </div>
