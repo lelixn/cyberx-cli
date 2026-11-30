@@ -113,7 +113,7 @@ const DOC_CONTENT: Record<DocSlug, () => React.ReactNode> = {
       </ul>
       <h2>Step 1 — Clone the repository</h2>
       <CodeBlock
-        code="git clone https://github.com/cyberx-cli/cyberx\ncd cyberx"
+        code="git clone https://github.com/cyberx-cli\ncd cyberx-cli"
         language="bash"
       />
       <h2>Step 2 — Install dependencies</h2>
@@ -384,7 +384,7 @@ const DOC_CONTENT: Record<DocSlug, () => React.ReactNode> = {
       </p>
       <h2>Development setup</h2>
       <CodeBlock
-        code="git clone https://github.com/cyberx-cli/cyberx\ncd cyberx\npython -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\npip install -r requirements-dev.txt"
+        code="git clone https://github.com/cyberx-cli\ncd cyberx-cli\npython -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\npip install -r requirements-dev.txt"
         language="bash"
       />
       <h2>Running tests</h2>

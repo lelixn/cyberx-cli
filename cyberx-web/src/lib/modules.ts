@@ -127,7 +127,7 @@ export const INSTALL_STEPS = [
   {
     step: "02",
     title: "Clone the repository",
-    code: "git clone https://github.com/cyberx-cli/cyberx\ncd cyberx",
+    code: "git clone https://github.com/cyberx-cli\ncd cyberx-cli",
     note: "Clone the CyberX repository from GitHub.",
   },
   {

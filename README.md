@@ -28,7 +28,7 @@ pipx install cyberx-cli
 ## Development
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cyberx-cli.git
+git clone https://github.com/lelixn/cyberx-cli.git
 cd cyberx-cli
 
 python -m venv .venv

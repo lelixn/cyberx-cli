@@ -10,4 +10,4 @@ export const JOURNEY = [
 
 export type JourneyId = (typeof JOURNEY)[number]["id"];
 
-export const GITHUB_URL = "https://github.com";
+export const GITHUB_URL = "https://github.com/lelixn/cyberx-cli";
