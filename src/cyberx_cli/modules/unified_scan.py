@@ -1,10 +1,10 @@
 import ipaddress
 from dataclasses import asdict, is_dataclass
-from datetime import UTC, datetime
 from urllib.parse import urlparse
 
 from cyberx_cli.modules.dns_lookup import lookup_dns
 from cyberx_cli.modules.ip_intelligence import classify_ip
+from cyberx_cli.modules.report_engine import create_report
 from cyberx_cli.modules.url_scanner import scan_url
 
 
@@ -64,39 +64,98 @@ def run_unified_scan(target: str) -> dict:
     ip_results = []
     dns_results = {}
 
-    # If the target is already an IP, classify it directly.
+    # Direct IP classification or DNS resolution
     try:
         direct_ip = ipaddress.ip_address(hostname)
-
         ip_results.append(serialize_ip_result(classify_ip(str(direct_ip))))
 
     except ValueError:
-        # Otherwise, perform DNS analysis.
-        dns_result = lookup_dns(hostname, "ALL")
-        dns_results = dns_result
+        dns_results = lookup_dns(hostname, "ALL")
 
-        addresses = dns_result.get("records", {}).get("A", []) + dns_result.get(
+        addresses = dns_results.get("records", {}).get("A", []) + dns_results.get(
             "records", {}
         ).get("AAAA", [])
 
-        # Remove duplicates while preserving order.
+        # Remove duplicates while preserving order
         addresses = list(dict.fromkeys(addresses))
 
         for address in addresses:
             try:
-                ip_results.append(serialize_ip_result(classify_ip(address)))
+                ip_result = classify_ip(address)
+                ip_results.append(serialize_ip_result(ip_result))
             except ValueError:
                 continue
 
-    return {
-        "tool": "CyberX CLI",
-        "scan_type": "Unified Scan",
-        "target": normalized_target,
-        "hostname": hostname,
-        "timestamp": datetime.now(UTC).isoformat(),
-        "modules": {
-            "url_analysis": url_analysis,
-            "dns_analysis": dns_results,
-            "ip_analysis": ip_results,
+    findings = []
+
+    # Convert URL findings into standardized findings
+    for item in url_analysis.get("findings", []):
+        lowered = item.lower()
+
+        if "no suspicious patterns" in lowered:
+            severity = "INFO"
+        elif any(word in lowered for word in ("phishing", "malicious", "dangerous")):
+            severity = "HIGH"
+        else:
+            severity = "LOW"
+
+        findings.append(
+            {
+                "title": "URL Analysis",
+                "description": item,
+                "severity": severity,
+                "module": "URL Scanner",
+            }
+        )
+
+    # Convert IP findings
+    for ip_result in ip_results:
+        for item in ip_result.get("findings", []):
+            lowered = item.lower()
+
+            if any(word in lowered for word in ("loopback", "private", "reserved")):
+                severity = "INFO"
+            elif any(word in lowered for word in ("suspicious", "malicious")):
+                severity = "HIGH"
+            else:
+                severity = "INFO"
+
+            findings.append(
+                {
+                    "title": (f"IP Analysis: {ip_result.get('address', 'Unknown')}"),
+                    "description": item,
+                    "severity": severity,
+                    "module": "IP Intelligence",
+                }
+            )
+
+    # DNS informational finding
+    if dns_results:
+        findings.append(
+            {
+                "title": "DNS Resolution",
+                "description": f"DNS records retrieved for {hostname}.",
+                "severity": "INFO",
+                "module": "DNS Lookup",
+            }
+        )
+
+    # Create the standardized report OUTSIDE the DNS conditional
+    report = create_report(
+        target=normalized_target,
+        scan_type="Unified Scan",
+        findings=findings,
+        metadata={
+            "hostname": hostname,
         },
+    )
+
+    # Preserve the original Unified Scan structure
+    report["hostname"] = hostname
+    report["modules"] = {
+        "url_analysis": url_analysis,
+        "dns_analysis": dns_results,
+        "ip_analysis": ip_results,
     }
+
+    return report
